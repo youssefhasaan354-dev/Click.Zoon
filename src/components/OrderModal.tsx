@@ -13,7 +13,7 @@ interface OrderModalProps {
 
 /** "اطلب الآن" dialog — saves the lead (source = showcase) so it shows up in the admin requests panel. */
 export default function OrderModal({ item, onClose }: OrderModalProps) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [honeypot, setHoneypot] = useState('');
@@ -60,6 +60,13 @@ export default function OrderModal({ item, onClose }: OrderModalProps) {
       message_text: `${requestText} — ${t('order_modal.link_label', { url: window.location.href })}`,
       source: 'showcase',
       honeypot,
+      lang: language,
+      details: {
+        item_title: item.title,
+        item_slug: item.slug,
+        request_text: requestText,
+        page_url: window.location.href,
+      },
     });
 
     if (!res.success) {

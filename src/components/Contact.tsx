@@ -112,6 +112,11 @@ ${t('contact.wa_msg_footer')}`;
         message_text: msg,
         source: 'form',
         honeypot,
+        lang: language,
+        details: {
+          notes: msg,
+          activity: trimmedBusiness,
+        },
       });
 
       lastSubmitRef.current = Date.now();
