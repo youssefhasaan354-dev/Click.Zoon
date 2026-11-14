@@ -35,6 +35,8 @@ temp_prerender_profile/
 
 
 lighthouse-report.json
+scripts/browser-audit-result.json
+scripts/inventory-report.json
 
 
 # Visual screenshots (kept outside public)

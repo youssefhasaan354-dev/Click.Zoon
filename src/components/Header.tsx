@@ -11,11 +11,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const allNavLinks = [
   { href: '/#home', id: 'home', key: 'nav.home', section: 'hero' },
-  { href: '/#demo', id: 'demo', key: 'nav.demo', section: 'demo' },
+  { href: '/#activities', id: 'activities', key: 'nav.activities', section: 'activities' },
   { href: '/#services', id: 'services', key: 'nav.services', section: 'services' },
   { href: '/#pricing', id: 'pricing', key: 'nav.pricing', section: 'pricing' },
   { href: '/showcase', id: 'showcase', key: 'nav.showcase', section: 'portfolio' },
-  { href: '/#process', id: 'process', key: 'nav.process', section: 'process' },
+  { href: '/#demo', id: 'demo', key: 'nav.demo', section: 'demo' },
   { href: '/#faq', id: 'faq', key: 'nav.faq', section: 'faq' },
   { href: '/#contact', id: 'contact', key: 'nav.contact', section: 'contact' },
 ];
@@ -113,7 +113,7 @@ export default function Header() {
   }, [location.pathname]);
 
   const sectionVisible = useCallback((id: string) => {
-    if (id === 'hero') return true;
+    if (id === 'hero' || id === 'activities') return true;
     const s = data.sectionVisibility.find((sv) => sv.id === id);
     return s ? s.visible : true;
   }, [data.sectionVisibility]);
@@ -335,6 +335,43 @@ export default function Header() {
                   );
                 })}
               </ul>
+
+              {/* Dedicated Mansoura Activity Links in Mobile Menu */}
+              <div className="pt-2 pb-1 border-t border-navy-700/50">
+                <div className="text-xs font-bold text-gold-400 mb-2 px-3 uppercase tracking-wider">
+                  {t('activities.badge')}
+                </div>
+                <div className="space-y-1 ps-2">
+                  <Link
+                    to="/restaurant-website-mansoura"
+                    onClick={() => setMenuOpen(false)}
+                    className="block py-2 px-3 rounded-lg text-xs font-medium text-navy-200 hover:text-gold-300 hover:bg-navy-800/40 transition-colors"
+                  >
+                    • {t('activities.restaurant_title')}
+                  </Link>
+                  <Link
+                    to="/cafe-website-mansoura"
+                    onClick={() => setMenuOpen(false)}
+                    className="block py-2 px-3 rounded-lg text-xs font-medium text-navy-200 hover:text-gold-300 hover:bg-navy-800/40 transition-colors"
+                  >
+                    • {t('activities.cafe_title')}
+                  </Link>
+                  <Link
+                    to="/mall-website-mansoura"
+                    onClick={() => setMenuOpen(false)}
+                    className="block py-2 px-3 rounded-lg text-xs font-medium text-navy-200 hover:text-gold-300 hover:bg-navy-800/40 transition-colors"
+                  >
+                    • {t('activities.mall_title')}
+                  </Link>
+                  <Link
+                    to="/ecommerce-website-mansoura"
+                    onClick={() => setMenuOpen(false)}
+                    className="block py-2 px-3 rounded-lg text-xs font-medium text-navy-200 hover:text-gold-300 hover:bg-navy-800/40 transition-colors"
+                  >
+                    • {t('activities.ecommerce_title')}
+                  </Link>
+                </div>
+              </div>
 
               <div className="border-t border-navy-700/50 pt-4 space-y-3">
                 <div className="p-1 bg-navy-950/40 rounded-xl border border-navy-800/60">
