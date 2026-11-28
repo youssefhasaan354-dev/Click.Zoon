@@ -38,7 +38,8 @@
     "contact": "Contact",
     "open_menu": "Open main menu",
     "close_menu": "Close menu",
-    "main_nav": "Main Navigation"
+    "main_nav": "Main Navigation",
+    "activities": "Industries"
   },
   "lang": {
     "switcher_label": "Change site language",
@@ -66,6 +67,24 @@
     "store_amount": "Online Store +320 EGP",
     "load_speed": "Load Speed"
   },
+  "activities": {
+    "badge": "Services by Activity",
+    "title": "Tailored Digital Solutions",
+    "highlight": "Tailored to Your Business",
+    "subtitle": "Custom-engineered websites and applications designed specifically for your industry to boost direct orders",
+    "restaurant_title": "Restaurant Website Design",
+    "restaurant_desc": "Interactive QR digital menu, direct WhatsApp order receiving and zero third-party delivery commissions.",
+    "cafe_title": "Cafe & Coffee Shop Website Design",
+    "cafe_desc": "Elegant QR drink and dessert menu, strong brand identity, and direct links to social media and Google Maps.",
+    "mall_title": "Mall & Commercial Complex Website Design",
+    "mall_desc": "Comprehensive directory of shops and restaurants by floor, promotional space for deals, and leasing inquiries.",
+    "ecommerce_title": "Professional E-Commerce Store Design",
+    "ecommerce_desc": "Fast catalog, smooth shopping cart, and support for local Egyptian payment methods and nationwide shipping.",
+    "explore_link": "Explore Service Details",
+    "showcase_cta_title": "Explore Live Interactive Prototypes",
+    "showcase_cta_desc": "Browse our interactive showcase to preview real-world performance, speed, and design before starting your project.",
+    "showcase_cta_btn": "Explore Live Showcase"
+  },
   "stats": {
     "projects": "Projects Completed",
     "satisfaction": "Client Satisfaction Rate",
@@ -84,7 +103,7 @@
     "qr_menu": "Restaurant & Cafe Websites",
     "qr_menu_desc": "Interactive digital menu with direct zero-commission ordering via WhatsApp.",
     "seo_ready": "Search Engine Optimization (SEO)",
-    "seo_ready_desc": "Optimizing your website to rank on the first page of Google across Mansoura and all of Egypt.",
+    "seo_ready_desc": "Optimizing your website to rank on the first page of Google across Egypt and beyond.",
     "speed_optimization": "Fully Responsive Design",
     "speed_optimization_desc": "Flawless appearance and performance across smartphones, tablets, laptops, and all screen sizes.",
     "continuous_support": "Hosting, Domain & Support",
@@ -148,7 +167,10 @@
     "feat_demo": "Free Demo Preview Before Any Payment",
     "wa_plan_msg": "Hello, I would like to inquire about the pricing details for the {plan} plan ({cycle})",
     "billing_onetime_label": "One-time Payment",
-    "billing_monthly_label": "Monthly Subscription"
+    "billing_monthly_label": "Monthly Subscription",
+    "plan_basic_tagline": "Suitable for emerging small businesses",
+    "plan_pro_tagline": "The most popular all-in-one solution",
+    "plan_ecommerce_tagline": "Complete store to sell and deliver your products"
   },
   "commission_calculator": {
     "badge": "Commission Calculator",
@@ -280,9 +302,14 @@
     "feat6_desc": "Orders reach you directly without paying hefty 3rd-party delivery fees."
   },
   "about_us": {
+    "badge": "About Us",
     "title_prefix": "Click Zoon",
-    "title_suffix": "About Us",
-    "alt_img": "Click Zoon Agency Overview - {title}",
+    "title_suffix": "Your Digital Partner for Business Growth",
+    "founder_title": "Agency Founder & Lead Engineer",
+    "founder_name": "Eng. Youssef Elshama3",
+    "experience_badge": "Many Successful Projects Delivered",
+    "description": "Led by Eng. Youssef Elshama3, we have delivered a wide range of projects for restaurants, cafés, malls and online stores, turning every idea into a fast, attractive website that serves your business.",
+    "alt_img": "About Click Zoon Agency - {title}",
     "alt_img_default": "About Click Zoon Web Design & Development Agency"
   },
   "not_found": {
@@ -316,7 +343,7 @@
     "badge": "Contact Us",
     "title": "Request a Free Demo",
     "highlight": "Tailored to Your Business",
-    "subtitle": "Serving businesses in Mansoura, Dakahlia, and across Egypt. Fill in your details and we will connect via WhatsApp to get started immediately.",
+    "subtitle": "Serving commercial businesses across Egypt and the Arab world. Fill in your details and we will connect via WhatsApp to get started immediately.",
     "name_label": "Your Name",
     "name_placeholder": "e.g. John Doe",
     "business_label": "Business Type",
@@ -338,7 +365,7 @@
     "phone_call": "Direct Phone Call",
     "email_official": "Official Email",
     "service_area": "Service Area",
-    "service_area_desc": "Mansoura & All Egypt",
+    "service_area_desc": "All Egypt & Arab World",
     "map_title": "Click Zoon on Google Maps",
     "facebook": "Facebook",
     "instagram": "Instagram",
@@ -429,7 +456,7 @@
     "decline": "Decline"
   },
   "footer": {
-    "bio": "Agency specializing in design and development of websites and e-commerce stores across Mansoura, Egypt, and the Arab world. Free demo, rapid delivery, and 24/7 support.",
+    "bio": "Agency specializing in design and development of websites and e-commerce stores across Egypt and the Arab world. Free demo, rapid delivery, and 24/7 support.",
     "quick_links": "Quick Links",
     "contact_us": "Contact Us",
     "rights_reserved": "© {year} {name} — All Rights Reserved",
@@ -438,11 +465,11 @@
     "facebook": "Facebook",
     "instagram": "Instagram",
     "whatsapp": "WhatsApp",
-    "mansoura_services": "Our Services in Mansoura",
+    "mansoura_services": "Services by Industry",
     "mansoura_restaurant": "Restaurant Website Design",
     "mansoura_cafe": "Cafe Website Design",
     "mansoura_mall": "Mall & Complex Website",
-    "mansoura_ecommerce": "E-Commerce Store in Mansoura"
+    "mansoura_ecommerce": "E-Commerce Store Design"
   },
   "sticky_cta": {
     "aria_label": "Quick Demo Request Bar",
