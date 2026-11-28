@@ -12,42 +12,14 @@ export default function AboutUs() {
 
   const stats: { value: number; suffix: string; label: string }[] = cfg.aboutStats ?? [];
   const hasStats = stats.length > 0;
-  const activeAboutTitle = language === 'en' ? t('about_us.badge') : cfg.aboutTitle;
-  const activeAboutText = language === 'en' ? t('about_us.description') : cfg.aboutText;
+  const activeAboutTitle = language === 'en' ? t('about_us.badge') : (cfg.aboutTitle || t('about_us.badge'));
+  const activeAboutText = language === 'en'
+    ? t('about_us.description')
+    : (cfg.aboutText && cfg.aboutText.trim() ? cfg.aboutText : t('about_us.description'));
   const hasText = Boolean(activeAboutText && activeAboutText.trim());
   const hasImage = Boolean(cfg.aboutImageUrl && cfg.aboutImageUrl.trim());
 
-  // Early return: nothing renders when both stats and text (and image) are empty, or section is hidden
-  if (!visible || (!hasText && !hasStats && !hasImage)) return null;
-
-  // Standalone counters row when about text and image are empty but stats exist
-  if (!hasText && !hasImage) {
-    return (
-      <section id="about" className="py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div ref={ref} className={`reveal ${revealed ? 'revealed' : ''}`}>
-            {activeAboutTitle && (
-              <div className="text-center mb-8">
-                <div className="inline-block text-gold-400 text-sm font-bold tracking-wider">
-                  {activeAboutTitle}
-                </div>
-              </div>
-            )}
-            <div className={`grid grid-cols-2 ${stats.length >= 4 ? 'lg:grid-cols-4' : stats.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'} gap-6 max-w-5xl mx-auto`}>
-              {stats.map((stat) => (
-                <div key={stat.label} className="text-center glass-card rounded-xl p-6 transition-transform duration-300 hover:-translate-y-1">
-                  <div className="text-4xl font-extrabold text-gradient-gold mb-2">
-                    <Counter value={stat.value} suffix={stat.suffix} />
-                  </div>
-                  <div className="text-navy-300 text-sm">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
+  if (!visible) return null;
 
   return (
     <section id="about" className="py-20 lg:py-28">
@@ -73,11 +45,20 @@ export default function AboutUs() {
             <div className="inline-block text-gold-400 text-sm font-bold mb-3 tracking-wider">
               {activeAboutTitle}
             </div>
-            <h2 className="text-3xl lg:text-4xl font-extrabold text-navy-50 mb-5">
+            <h2 className="text-3xl lg:text-4xl font-extrabold text-navy-50 mb-4">
               <span className="text-gradient-gold notranslate" translate="no">{t('about_us.title_prefix')}</span> — {t('about_us.title_suffix')}
             </h2>
+
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs sm:text-sm font-semibold mb-6">
+              <span>{t('about_us.founder_name')}</span>
+              <span>•</span>
+              <span>{t('about_us.founder_title')}</span>
+              <span>•</span>
+              <span>{t('about_us.experience_badge')}</span>
+            </div>
+
             {hasText && (
-              <p className="text-navy-200 text-lg leading-relaxed mb-8">
+              <p className="text-navy-200 text-base sm:text-lg leading-relaxed mb-8">
                 {activeAboutText}
               </p>
             )}

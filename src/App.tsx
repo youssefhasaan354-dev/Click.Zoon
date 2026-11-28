@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
+import ActivitiesSection from '@/components/ActivitiesSection';
 import SocialProofStrip from '@/components/SocialProofStrip';
 import ClientLogosMarquee from '@/components/ClientLogosMarquee';
 import MockupsSection from '@/components/MockupsSection';
@@ -108,6 +109,7 @@ export default function HomePage() {
       <Header />
       <main id="main">
         <Hero />
+        <ActivitiesSection />
         <SocialProofStrip />
         <ClientLogosMarquee />
         {showMockups && <MockupsSection />}
