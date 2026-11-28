@@ -11,6 +11,8 @@ export interface SubmitDemoRequestPayload {
   source: DemoRequestSource;
   honeypot?: string;
   turnstile_token?: string;
+  lang?: string | null;
+  details?: Record<string, unknown> | null;
 }
 
 export interface SubmitDemoRequestResult {
@@ -32,10 +34,13 @@ export async function submitDemoRequest(
     const { data: sessionData } = await supabase.auth.getSession();
     const token = sessionData?.session?.access_token;
 
+    const currentLang = payload.lang || (typeof window !== 'undefined' ? localStorage.getItem('cz_lang') : null) || 'ar';
+
     // 2. Invoke Edge Function
     const { data, error } = await supabase.functions.invoke('submit-demo-request', {
       body: {
         ...payload,
+        lang: currentLang,
         page_url: payload.page_url || (typeof window !== 'undefined' ? window.location.href : null),
       },
       headers: token ? { Authorization: `Bearer ${token}` } : undefined,

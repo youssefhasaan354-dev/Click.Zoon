@@ -8,7 +8,7 @@ import { trackEvent } from '@/lib/analytics';
 import { useI18n } from '@/i18n';
 
 export default function ExitIntentModal() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const cfg = useSiteConfig();
   const [open, setOpen] = useState(false);
   const [phone, setPhone] = useState('');
@@ -84,13 +84,19 @@ export default function ExitIntentModal() {
     setError(null);
     setSubmitting(true);
 
+    const currentActivity = businessType.trim() || t('exit_intent.lead_biz');
+
     try {
       const res = await submitDemoRequest({
         name: name.trim() || t('exit_intent.lead_name'),
         phone: cleaned,
-        business_type: businessType.trim() || t('exit_intent.lead_biz'),
+        business_type: currentActivity,
         source: 'exit_intent',
         page_url: window.location.href,
+        lang: language,
+        details: {
+          activity: currentActivity,
+        },
       });
 
       if (res.success) {

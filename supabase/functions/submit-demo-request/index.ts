@@ -1,7 +1,7 @@
 // Supabase Edge Function: submit-demo-request
 // Validates bot protection (Cloudflare Turnstile when configured), validates Egyptian phone format,
 // enforces IP & Phone rate limiting, verifies authenticated customer JWT, and securely inserts genuine leads
-// ('form', 'wizard', 'exit_intent') into public.demo_requests.
+// ('form', 'wizard', 'exit_intent', 'showcase') into public.demo_requests with structured details and language.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 
@@ -30,6 +30,8 @@ interface SubmitRequestPayload {
   source: string;
   honeypot?: string;
   turnstile_token?: string;
+  lang?: string | null;
+  details?: Record<string, unknown> | null;
 }
 
 // In-memory sliding window rate limiter per client IP
@@ -153,10 +155,127 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    // 6. Language validation & normalization
+    let cleanLang: string | null = null;
+    if (typeof body.lang === 'string') {
+      const trimmedLang = body.lang.trim().toLowerCase();
+      if (['ar', 'en'].includes(trimmedLang)) {
+        cleanLang = trimmedLang;
+      }
+    }
+
+    // 7. Structured details validation & sanitization
+    const cleanDetails: Record<string, unknown> = {};
+    if (body.details !== undefined && body.details !== null) {
+      if (typeof body.details !== 'object' || Array.isArray(body.details)) {
+        return new Response(JSON.stringify({ error: 'حقل التفاصيل (details) يجب أن يكون كائناً صالحاً (object).' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const stringifiedDetails = JSON.stringify(body.details);
+      if (stringifiedDetails.length > 4096) {
+        return new Response(JSON.stringify({ error: 'حجم التفاصيل يتجاوز الحد الأقصى المسموح (4KB).' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      // Whitelist validation
+      const ALLOWED_DETAIL_KEYS = new Set([
+        'plan',
+        'features',
+        'timeline',
+        'estimated_price',
+        'currency',
+        'business_name',
+        'activity',
+        'notes',
+        'items',
+        'item_title',
+        'item_slug',
+        'request_text',
+        'page_url',
+      ]);
+
+      for (const key of Object.keys(body.details)) {
+        if (!ALLOWED_DETAIL_KEYS.has(key)) {
+          return new Response(
+            JSON.stringify({ error: `حقل غير مسموح به في التفاصيل: ${key}` }),
+            {
+              status: 400,
+              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            }
+          );
+        }
+      }
+
+      const raw = body.details;
+
+      if (typeof raw.plan === 'string') {
+        cleanDetails.plan = raw.plan.trim().slice(0, 100);
+      }
+      if (Array.isArray(raw.features)) {
+        cleanDetails.features = raw.features
+          .slice(0, 20)
+          .filter((f): f is string => typeof f === 'string')
+          .map((f) => f.trim().slice(0, 120))
+          .filter(Boolean);
+      }
+      if (typeof raw.timeline === 'string') {
+        cleanDetails.timeline = raw.timeline.trim().slice(0, 100);
+      }
+      if (typeof raw.estimated_price === 'number') {
+        cleanDetails.estimated_price = raw.estimated_price;
+      } else if (typeof raw.estimated_price === 'string') {
+        cleanDetails.estimated_price = raw.estimated_price.trim().slice(0, 50);
+      }
+      if (typeof raw.currency === 'string') {
+        cleanDetails.currency = raw.currency.trim().slice(0, 30);
+      }
+      if (typeof raw.business_name === 'string') {
+        cleanDetails.business_name = raw.business_name.trim().slice(0, 160);
+      }
+      if (typeof raw.activity === 'string') {
+        cleanDetails.activity = raw.activity.trim().slice(0, 160);
+      }
+      if (typeof raw.notes === 'string') {
+        cleanDetails.notes = raw.notes.trim().slice(0, 1000);
+      }
+      if (typeof raw.items === 'string') {
+        cleanDetails.items = raw.items.trim().slice(0, 500);
+      } else if (Array.isArray(raw.items)) {
+        cleanDetails.items = raw.items.slice(0, 20).map((it) => {
+          if (typeof it === 'string') return it.trim().slice(0, 120);
+          if (typeof it === 'object' && it !== null) {
+            const itemObj: Record<string, string> = {};
+            for (const [k, v] of Object.entries(it as Record<string, unknown>)) {
+              if (typeof v === 'string') itemObj[k.slice(0, 50)] = v.trim().slice(0, 120);
+            }
+            return itemObj;
+          }
+          return String(it).slice(0, 100);
+        });
+      }
+      if (typeof raw.item_title === 'string') {
+        cleanDetails.item_title = raw.item_title.trim().slice(0, 160);
+      }
+      if (typeof raw.item_slug === 'string') {
+        cleanDetails.item_slug = raw.item_slug.trim().slice(0, 160);
+      }
+      if (typeof raw.request_text === 'string') {
+        cleanDetails.request_text = raw.request_text.trim().slice(0, 1000);
+      }
+      if (typeof raw.page_url === 'string') {
+        cleanDetails.page_url = raw.page_url.trim().slice(0, 500);
+      }
+    }
+
     const finalName = (body.name || '').trim() || 'طلب موقع إلكتروني';
     const finalBusiness = (body.business_type || '').trim() || 'طلب ديمو / استشارة';
 
-    // 6. Initialize Supabase Admin client
+    // 8. Initialize Supabase Admin client
     const supabaseUrl = Deno.env.get('SUPABASE_URL') || '';
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
     const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY') || '';
@@ -167,7 +286,7 @@ Deno.serve(async (req: Request) => {
 
     const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
 
-    // 7. Verify Authenticated Customer JWT (preserving "Customers can read own requests" RLS)
+    // 9. Verify Authenticated Customer JWT (preserving "Customers can read own requests" RLS)
     // Never trust client-provided user_id directly; authenticate cryptographically via Supabase Auth
     let verifiedUserId: string | null = null;
     const authHeader = req.headers.get('authorization') || req.headers.get('Authorization');
@@ -186,7 +305,7 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    // 8. Secure DB Insert via Service Role
+    // 10. Secure DB Insert via Service Role
     const { data, error } = await supabaseAdmin
       .from('demo_requests')
       .insert({
@@ -198,6 +317,8 @@ Deno.serve(async (req: Request) => {
         message_text: body.message_text ? body.message_text.trim() : null,
         source: source,
         status: 'new',
+        details: cleanDetails,
+        lang: cleanLang,
       })
       .select('id, created_at')
       .single();

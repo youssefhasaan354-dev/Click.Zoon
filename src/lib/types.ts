@@ -120,6 +120,23 @@ export interface SectionVisibility {
   visible: boolean;
 }
 
+export interface DemoRequestDetails {
+  plan?: string;
+  features?: string[];
+  timeline?: string;
+  estimated_price?: number | string;
+  currency?: string;
+  business_name?: string;
+  activity?: string;
+  notes?: string;
+  items?: string | Array<{ title?: string; slug?: string } | string>;
+  item_title?: string;
+  item_slug?: string;
+  request_text?: string;
+  page_url?: string;
+  [key: string]: unknown;
+}
+
 export interface DemoRequest {
   id: string;
   name: string;
@@ -132,6 +149,8 @@ export interface DemoRequest {
   message_text: string | null;
   source: string;
   notes?: string | null;
+  details?: DemoRequestDetails | null;
+  lang?: string | null;
 }
 
 export interface SiteData {

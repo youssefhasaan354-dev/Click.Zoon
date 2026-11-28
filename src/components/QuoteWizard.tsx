@@ -150,16 +150,18 @@ ${t('quote_wizard.wa_msg_phone', { phone: state.phone })}`;
     setPhoneError(null);
     setSubmitting(true);
 
-    const featureLabels = state.features
+    const featureArray = state.features
       .map((fId) => {
         const item = featureDefinitions.find((f) => f.id === fId);
         return item ? t(`quote_wizard.${item.labelKey}`) : '';
       })
-      .filter(Boolean)
-      .join(', ');
+      .filter(Boolean);
+
+    const featureLabels = featureArray.join(', ');
 
     const actLabel = t(`quote_wizard.${selectedActivity.labelKey}`);
     const timelineLabel = t(`quote_wizard.${selectedTimeline.labelKey}`);
+    const planName = t(`quote_wizard.${selectedActivity.pkgKey}`);
 
     try {
       const res = await submitDemoRequest({
@@ -169,6 +171,16 @@ ${t('quote_wizard.wa_msg_phone', { phone: state.phone })}`;
         source: 'wizard',
         message_text: `${featureLabels} | ${timelineLabel} | ${estimatedPrice} ${t('quote_wizard.currency')}`,
         page_url: window.location.href,
+        lang: language,
+        details: {
+          activity: actLabel,
+          business_name: state.businessName.trim(),
+          features: featureArray,
+          timeline: timelineLabel,
+          estimated_price: estimatedPrice,
+          currency: t('quote_wizard.currency'),
+          plan: planName,
+        },
       });
       if (res.success) {
         trackEvent('generate_lead', {
