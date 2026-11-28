@@ -343,7 +343,7 @@
     "badge": "Contact Us",
     "title": "Request a Free Demo",
     "highlight": "Tailored to Your Business",
-    "subtitle": "Serving commercial businesses across All Egypt. Fill in your details and we will connect via WhatsApp to get started immediately.",
+    "subtitle": "Serving businesses across Egypt. Fill in your details and we will connect via WhatsApp to get started immediately.",
     "name_label": "Your Name",
     "name_placeholder": "e.g. John Doe",
     "business_label": "Business Type",
@@ -456,7 +456,7 @@
     "decline": "Decline"
   },
   "footer": {
-    "bio": "Agency specializing in design and development of websites and e-commerce stores across All Egypt. Free demo, rapid delivery, and 24/7 support.",
+    "bio": "Agency specializing in design and development of websites and e-commerce stores across Egypt. Free demo, rapid delivery, and 24/7 support.",
     "quick_links": "Quick Links",
     "contact_us": "Contact Us",
     "rights_reserved": "© {year} {name} — All Rights Reserved",
@@ -608,7 +608,7 @@
   },
   "marquee": {
     "aria_label": "Our Partners & Businesses We Empower",
-    "subtitle": "Designing & building high-converting digital presence for 50+ businesses across All Egypt",
+    "subtitle": "Designing & building high-converting digital presence for businesses across Egypt",
     "cat_restaurants": "Restaurants & Cafes",
     "cat_medical": "Specialty Clinics & Medical",
     "cat_law": "Law & Legal Advisory",
