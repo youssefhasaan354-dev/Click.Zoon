@@ -57,7 +57,7 @@ export default function ActivitiesSection() {
           subtitle={t('activities.subtitle')}
         />
 
-        {/* 4 Mansoura Activity Link Cards */}
+        {/* 4 Activity Link Cards */}
         <div ref={ref} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
           {activityCards.map((card, idx) => {
             const Icon = card.icon;

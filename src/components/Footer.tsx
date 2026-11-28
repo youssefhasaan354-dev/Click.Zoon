@@ -87,7 +87,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Mansoura Landing Pages */}
+          {/* Activity Landing Pages */}
           <div>
             <h3 className="text-navy-50 font-bold mb-4">{t('footer.mansoura_services')}</h3>
             <ul className="space-y-2.5">

@@ -336,7 +336,7 @@ export default function Header() {
                 })}
               </ul>
 
-              {/* Dedicated Mansoura Activity Links in Mobile Menu */}
+              {/* Dedicated Activity Links in Mobile Menu */}
               <div className="pt-2 pb-1 border-t border-navy-700/50">
                 <div className="text-xs font-bold text-gold-400 mb-2 px-3 uppercase tracking-wider">
                   {t('activities.badge')}
