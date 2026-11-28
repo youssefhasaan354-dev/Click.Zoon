@@ -27,19 +27,11 @@ export function generateMainJsonLd(siteUrl: string = SITE_URL) {
     logo: `${siteUrl}/og-image.webp`,
     image: `${siteUrl}/og-image.webp`,
     description:
-      'وكالة متخصصة في تصميم وتطوير المواقع والمتاجر الإلكترونية لكل الأنشطة التجارية في المنصورة، الدقهلية، وجميع أنحاء مصر. خدمة عملاء أونلاين ودعم فني مستمر.',
+      'وكالة متخصصة في تصميم وتطوير المواقع والمتاجر الإلكترونية لكل الأنشطة التجارية في مصر والعالم العربي. خدمة عملاء أونلاين ودعم فني مستمر.',
     telephone: '+201020095059',
     email: 'clickzoon30@gmail.com',
     priceRange: '$$',
     areaServed: [
-      {
-        '@type': 'AdministrativeArea',
-        name: 'المنصورة',
-      },
-      {
-        '@type': 'AdministrativeArea',
-        name: 'الدقهلية',
-      },
       {
         '@type': 'Country',
         name: 'مصر',
